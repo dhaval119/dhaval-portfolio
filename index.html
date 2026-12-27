@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhaval Soni — UI/UX Designer, Android &amp; Full-Stack Web Developer</title>
+  <meta name="description" content="Official portfolio of Dhaval Soni (Dhaval) — UI/UX Designer, Android Developer, Full-Stack Web Developer, and AI Product Creator from Surat, Gujarat, India. Creator of PromptAI, CodeScan AI, Bill Lense, Crafty Hands, and SoniAI." />
+  <meta name="keywords" content="Dhaval Soni, Dhaval, Dhaval Soni portfolio, Dhaval Soni Surat, Dhaval Soni UI UX Designer, Dhaval Soni Android Developer, PromptAI, CodeScan AI, Bill Lense, BCA student portfolio" />
+  <meta name="author" content="Dhaval Soni" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://dhaval-soni.vercel.app/" />
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Dhaval Soni — UI/UX Designer &amp; Full-Stack Developer" />
+  <meta property="og:description" content="Explore PromptAI, CodeScan AI, Bill Lense, Crafty Hands, and UI/UX case studies by Dhaval Soni from Gujarat, India." />
+  <meta property="og:image" content="https://dhaval-soni.vercel.app/assets/dog-preview.png" />
+  <meta property="og:url" content="https://dhaval-soni.vercel.app/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://dhaval-soni.vercel.app/assets/dog-preview.png" />
+  <meta name="twitter:title" content="Dhaval Soni — UI/UX Designer &amp; Developer" />
+  <meta name="twitter:description" content="UI/UX Designer, Android Builder, and AI Web Developer from Gujarat, India." />
+
+  <!-- Structured Data for Google, ChatGPT, Gemini & Claude Search -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Person",
+        "name": "Dhaval Soni",
+        "alternateName": ["Dhaval", "sonidhaval", "dhaval119"],
+        "url": "https://dhaval-soni.vercel.app/",
+        "image": "https://dhaval-soni.vercel.app/assets/dhaval-portrait.jpg",
+        "email": "mailto:sonidhaval2468@gmail.com",
+        "jobTitle": "UI/UX Designer & Full-Stack Developer",
+        "description": "BCA Graduate, UI/UX Designer, Android Developer, Web Developer, and AI Builder from Surat, Gujarat, India. Creator of PromptAI, CodeScan AI, Bill Lense, Crafty Hands, and SoniAI.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Surat",
+          "addressRegion": "Gujarat",
+          "addressCountry": "IN"
+        },
+        "sameAs": [
+          "https://github.com/dhaval119",
+          "https://www.linkedin.com/in/dhaval-soni-93b6a8296",
+          "https://www.behance.net/sonidhaval",
+          "https://www.instagram.com/dhaval._.119/"
+        ],
+        "knowsAbout": ["UI/UX Design", "Figma", "Next.js", "React", "Android Development", "Kotlin", "Java", "PHP", "SQLite", "Firebase", "Google Gemini API", "Graphic Design"]
+      },
+      {
+        "@type": "WebSite",
+        "name": "Dhaval Soni Portfolio",
+        "url": "https://dhaval-soni.vercel.app/",
+        "author": { "@type": "Person", "name": "Dhaval Soni" }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" href="assets/dog-icon.png?v=2" />
+  <link rel="apple-touch-icon" href="assets/dog-icon.png?v=2" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Dotted Canvas Backdrop -->
+  <div id="canvas-backdrop" aria-hidden="true"></div>
+
+  <!-- Side-by-Side Canvas Pan Transition Stage (matches dhval.mp4 page switch) -->
+  <div id="pan-stage" class="pan-stage" aria-hidden="true">
+    <div id="pan-track" class="pan-track"></div>
+  </div>
+
+  <!-- Canvas Overview Mode (zoomed-out Figma artboards) -->
+  <div id="canvas-overview" aria-hidden="true" class="overview-layer">
+    <div class="overview-hint">
+      <span class="dot-live"></span>
+      <span>Canvas Overview — click any artboard to zoom in</span>
+      <kbd>Esc</kbd>
+    </div>
+    <div id="overview-track" class="overview-track"></div>
+  </div>
+
+  <!-- Main Active Artboard Viewport -->
+  <div id="viewport-shell" class="viewport-shell">
+    <!-- Persistent Top Header -->
+    <header id="site-header" class="site-header">
+      <a href="#/" class="brand-mark" data-route="home" aria-label="Dhaval Soni Home">Dhaval<span class="brand-dot">.</span></a>
+      <nav class="header-right">
+        <a href="#/contact" class="pill-cta header-cta" data-route="contact">Get in touch</a>
+      </nav>
+    </header>
+
+    <!-- Dynamic Route Outlet -->
+    <main id="app-root" class="app-root" tabindex="-1"></main>
+
+    <!-- Persistent Dark Footer -->
+    <footer id="site-footer" class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-cta-block">
+            <div class="redline-wrap redline-dark">
+              <h2 class="footer-heading">Let&apos;s work together.</h2>
+              <span class="redline-v" aria-hidden="true"></span>
+              <span class="redline-h" aria-hidden="true"></span>
+            </div>
+            <p class="footer-subtext">
+              Have an idea that needs clean design, solid code, or smart AI?
+              Send a quick note — I usually reply within a day.
+            </p>
+            <div class="footer-actions">
+              <a href="#/contact" class="btn-lime" data-route="contact">Start a project</a>
+              <button type="button" class="btn-dark-outline copy-email-btn" data-email="sonidhaval2468@gmail.com">
+                sonidhaval2468@gmail.com
+              </button>
+            </div>
+          </div>
+
+          <div class="footer-links-grid">
+            <div class="footer-col">
+              <span class="footer-col-label">PAGES</span>
+              <a href="#/" data-route="home">Home</a>
+              <a href="#/work" data-route="work">Work</a>
+              <a href="#/about" data-route="about">About</a>
+              <a href="#/journal" data-route="journal">Journal</a>
+            </div>
+            <div class="footer-col">
+              <span class="footer-col-label">INFO</span>
+              <a href="#/contact" data-route="contact">Contact</a>
+              <a href="#/work/prompt-ai" data-route="work/prompt-ai">PromptAI</a>
+              <a href="#/work/codescan-ai" data-route="work/codescan-ai">CodeScan AI</a>
+              <button type="button" class="footer-link-btn" id="open-overview-footer">Canvas View</button>
+            </div>
+            <div class="footer-col">
+              <span class="footer-col-label">SOCIAL</span>
+              <a href="https://www.linkedin.com/in/dhaval-soni-93b6a8296" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+              <a href="https://github.com/dhaval119" target="_blank" rel="noopener noreferrer">GitHub</a>
+              <a href="https://www.behance.net/sonidhaval" target="_blank" rel="noopener noreferrer">Behance</a>
+              <a href="https://www.instagram.com/dhaval._.119/" target="_blank" rel="noopener noreferrer">Instagram</a>
+              <a href="mailto:sonidhaval2468@gmail.com">Email</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-meta">
+          <span>&copy; 2026 Dhaval Soni</span>
+          <button type="button" id="back-to-top" class="back-to-top">Back to top &uarr;</button>
+        </div>
+
+        <div class="footer-giant-wrap" id="footer-giant-wrap" aria-label="Dhaval Soni">
+          <div class="footer-giant-name" id="footer-giant-name"></div>
+        </div>
+
+        <div class="footer-credit">Design and build by Dhaval</div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Persistent Floating Bottom Canvas Toolbar -->
+  <nav id="canvas-toolbar" class="canvas-toolbar" aria-label="Canvas navigation">
+    <button type="button" class="tb-btn active" data-tb="home" data-route="home" aria-label="Home (H)">
+      <span class="tb-tooltip">Home <kbd>H</kbd></span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M5 3l14 7.5-6.2 1.8L10.5 19z"/>
+      </svg>
+    </button>
+    <button type="button" class="tb-btn" data-tb="work" data-route="work" aria-label="Work (W)">
+      <span class="tb-tooltip">Work <kbd>W</kbd></span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="4" y1="9" x2="20" y2="9"/>
+        <line x1="4" y1="15" x2="20" y2="15"/>
+        <line x1="10" y1="3" x2="8" y2="21"/>
+        <line x1="16" y1="3" x2="14" y2="21"/>
+      </svg>
+    </button>
+    <button type="button" class="tb-btn" data-tb="about" data-route="about" aria-label="About (A)">
+      <span class="tb-tooltip">About <kbd>A</kbd></span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="12" cy="8" r="3.6"/>
+        <path d="M5 20c0-3.8 3.2-6 7-6s7 2.2 7 6"/>
+      </svg>
+    </button>
+    <button type="button" class="tb-btn" data-tb="journal" data-route="journal" aria-label="Journal (J)">
+      <span class="tb-tooltip">Journal <kbd>J</kbd></span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <polyline points="5 6 5 4 19 4 19 6"/>
+        <line x1="12" y1="4" x2="12" y2="20"/>
+        <line x1="9" y1="20" x2="15" y2="20"/>
+      </svg>
+    </button>
+    <button type="button" class="tb-btn" data-tb="contact" data-route="contact" aria-label="Contact (C)">
+      <span class="tb-tooltip">Contact <kbd>C</kbd></span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M21 12a8 8 0 0 1-8 8H6l-3 2v-6a8 8 0 1 1 18-4z"/>
+      </svg>
+    </button>
+    <span class="tb-divider" aria-hidden="true"></span>
+    <button type="button" class="tb-zoom" id="tb-zoom" aria-label="Toggle canvas overview (Esc)">
+      <span class="tb-tooltip">Overview <kbd>Esc</kbd></span>
+      <span id="tb-zoom-label">100%</span>
+    </button>
+  </nav>
+
+  <!-- Global Dynamic Figma Selection Bounding Box Inspector -->
+  <div id="hover-inspector" class="hover-inspector" aria-hidden="true">
+    <span class="insp-label" id="insp-label"># Layer</span>
+    <span class="insp-handle tl"></span>
+    <span class="insp-handle tm"></span>
+    <span class="insp-handle tr"></span>
+    <span class="insp-handle ml"></span>
+    <span class="insp-handle mr"></span>
+    <span class="insp-handle bl"></span>
+    <span class="insp-handle bm"></span>
+    <span class="insp-handle br"></span>
+    <span class="insp-dims" id="insp-dims">0 &times; 0</span>
+  </div>
+
+  <!-- Graphic Design Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-backdrop" id="lightbox-close-bg"></div>
+    <div class="lightbox-card">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
+      <button type="button" class="lightbox-nav prev" id="lightbox-prev" aria-label="Previous design">&larr;</button>
+      <button type="button" class="lightbox-nav next" id="lightbox-next" aria-label="Next design">&rarr;</button>
+      <div class="lightbox-media">
+        <img id="lightbox-img" src="" alt="" />
+      </div>
+      <div class="lightbox-meta">
+        <span class="lightbox-tag" id="lightbox-tag">Graphic Design</span>
+        <h3 id="lightbox-title"></h3>
+        <p id="lightbox-desc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Resume Printable Modal -->
+  <div id="resume-modal" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-backdrop" id="resume-close-bg"></div>
+    <div class="resume-sheet">
+      <div class="resume-actions no-print">
+        <span class="insp-badge-inline"># dhaval-soni-resume.pdf</span>
+        <div>
+          <button type="button" class="btn-lime btn-sm" id="print-resume-btn">Print / Save PDF</button>
+          <button type="button" class="lightbox-close-inline" id="resume-close">&times;</button>
+        </div>
+      </div>
+      <div class="resume-body" id="resume-body"></div>
+    </div>
+  </div>
+
+  <!-- Subtle Toast -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="data.js"></script>
+  <script type="module" src="firebase-client.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

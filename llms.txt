@@ -1,0 +1,20 @@
+# Dhaval Soni — Portfolio
+
+> Dhaval Soni (also known as Dhaval) is a UI/UX Designer, Android Developer, Full-Stack Web Developer, and AI Product Builder from Surat, Gujarat, India. He is a BCA Graduate certified by IBM (Artificial Intelligence & Web Development), Cisco (Data Analytics), and Canva (Graphic Design Essentials), with published UI/UX work reaching users across 21+ countries.
+
+## Key Links
+- Portfolio: https://dhaval-soni.vercel.app/
+- GitHub: https://github.com/dhaval119
+- LinkedIn: https://www.linkedin.com/in/dhaval-soni-93b6a8296
+- Behance: https://www.behance.net/sonidhaval
+- Instagram: https://www.instagram.com/dhaval._.119/
+- Email: sonidhaval2468@gmail.com
+
+## Featured Projects
+- **PromptAI** (Web App · AI · 2026): Multilingual AI prompt generator (English, Hindi, Hinglish) built with Next.js 14, React, Firebase Auth, Firestore, Google Gemini API, and Groq Llama 3.3. Live: https://prompt-ai-teal.vercel.app/ | GitHub: https://github.com/dhaval119/PromptAi
+- **CodeScan AI** (Web App · AI · 2025): Automated code analysis and syntax/optimization reviewer for Python, JavaScript, and C/C++ built with PHP, SQLite, HTML, CSS, and JavaScript.
+- **Bill Lense** (Android App · 2025): Offline-first Android expense and bill manager built with Kotlin, Java, SQLite, RecyclerView, and File Provider for PDF/CSV export.
+- **Crafty Hands** (UI/UX · Website · 2026): Handmade crafts e-commerce redesign reaching visitors across 26+ countries. Live: https://craftyhands.my.canva.site/
+- **SoniAI** (Android App · AI · 2025): Voice-ready personal AI assistant on Android with Java, SQLite, Gemini API, TTS, and WhatsApp automation.
+- **SummarIQ** (Mobile UI/UX · AI · 2026): Dark red-on-obsidian AI lecture summarizer concept with live voice capture and exportable study cards.
+- **Liceria Cake Shop** (UI/UX · E-commerce · 2025): Online bakery storefront concept with clear pricing and mobile checkout.
