@@ -515,6 +515,17 @@
               )
               .join("")}
           </div>
+
+          <div class="bean-card reveal">
+            <div class="bean-text">
+              <span class="pn-eyebrow">05 / BONUS</span>
+              <h3>&ldquo;Scrolled this far? Nice!&rdquo;</h3>
+              <p>Mr. Bean approves. Now let&apos;s build something good together.</p>
+            </div>
+            <div class="bean-media">
+              <img src="assets/mr-bean.png" alt="Mr. Bean giving a thumbs up" loading="lazy" />
+            </div>
+          </div>
         </div>
       </section>
 
@@ -1377,7 +1388,6 @@
     if (!svg) return;
     const top = svg.getBoundingClientRect().top;
     const vh = window.innerHeight;
-    let beanShown = false; /* only one Mr. Bean at a time */
     svg.querySelectorAll(".wire-group").forEach((g) => {
       const path = g.querySelector(".node-wire");
       const tip = g.querySelector(".wire-tip");
@@ -1392,11 +1402,6 @@
       tip.setAttribute("cx", pt.x);
       tip.setAttribute("cy", pt.y);
       tip.style.display = p > 0 && p < 1 ? "" : "none";
-      const bean = g.querySelector(".wire-bean");
-      bean.setAttribute("x", pt.x - 56);
-      bean.setAttribute("y", pt.y - 106);
-      bean.style.display = !beanShown && p > 0 && p < 1 ? "" : "none";
-      if (p > 0 && p < 1) beanShown = true;
     });
   }
   window.addEventListener("scroll", updateWireProgress, { passive: true });
@@ -1427,8 +1432,7 @@
     }
     const nodes = Array.from(wrap.querySelectorAll(".process-node"));
     if (nodes.length < 2) return;
-    const wr = wrap.getBoundingClientRect();
-    svg.setAttribute("viewBox", `0 0 ${wr.width} ${wr.height}`);
+    svg.setAttribute("viewBox", `0 0 ${wrap.offsetWidth} ${wrap.offsetHeight}`);
 
     let html = `
       <defs>
@@ -1439,34 +1443,37 @@
     `;
 
     for (let i = 0; i < nodes.length - 1; i++) {
-      const a = nodes[i].getBoundingClientRect();
-      const b = nodes[i + 1].getBoundingClientRect();
+      const box = (n) => ({ left: n.offsetLeft, right: n.offsetLeft + n.offsetWidth, top: n.offsetTop, width: n.offsetWidth, height: n.offsetHeight });
+      const a = box(nodes[i]);
+      const b = box(nodes[i + 1]);
       const aIsLeft = nodes[i].classList.contains("left");
 
-      const x1 = aIsLeft ? a.right - wr.left : a.left - wr.left;
-      const y1 = a.top - wr.top + a.height * 0.52;
-      const x2 = aIsLeft ? b.left - wr.left + b.width * 0.32 : b.left - wr.left + b.width * 0.68;
-      const y2 = b.top - wr.top - 4;
+      const x1 = aIsLeft ? a.right : a.left;
+      const y1 = a.top + a.height * 0.52;
+      const x2 = aIsLeft ? b.left + b.width * 0.32 : b.left + b.width * 0.68;
+      const y2 = b.top - 4;
       const cx1 = aIsLeft ? x1 + (x2 - x1) * 0.92 : x1 + (x2 - x1) * 0.92;
       const cy1 = y1;
       const cx2 = x2;
       const cy2 = y1 + (y2 - y1) * 0.25;
 
       const d = `M ${x1} ${y1} C ${cx1} ${cy1}, ${cx2} ${cy2}, ${x2} ${y2}`;
-      const labelX = aIsLeft ? x1 + 14 : x1 - 58;
+      const labelX = aIsLeft ? x1 + 14 : x1 - 14;
       html += `
         <g class="wire-group" data-y="${y1}">
           <path id="wire-${i}" class="node-wire" d="${d}" />
           <circle cx="${x1}" cy="${y1}" r="5" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.8" />
-          <text x="${labelX}" y="${y1 - 10}" class="node-onclick-label">On click</text>
+          <text x="${labelX}" y="${y1 - 10}" class="node-onclick-label" text-anchor="${aIsLeft ? "start" : "end"}">On click</text>
           <circle class="wire-tip" r="5" fill="#D4FF38" stroke="#0A0A0A" stroke-width="1.4" />
-          <image class="wire-bean" href="assets/mr-bean.png" width="112" height="100" />
         </g>
       `;
     }
     svg.innerHTML = html;
     updateWireProgress();
 
+    if (wrap.dataset.wired) return;
+    wrap.dataset.wired = "1";
+    new ResizeObserver(() => drawNodeWires()).observe(wrap);
     nodes.forEach((node, i) => {
       node.addEventListener("click", () => {
         nodes.forEach((n) => n.classList.remove("active"));
@@ -2160,9 +2167,11 @@
           emailError = err?.message || "Serverless API unavailable locally";
         }
 
+        let saved = false;
         if (window.DHAVAL_FIREBASE) {
           try {
             await window.DHAVAL_FIREBASE.saveEnquiry({ name, email, org, service, scope, timeline, notes, emailStatus });
+            saved = true;
             await window.DHAVAL_FIREBASE.saveEmailLog({
               to: email,
               subject: "We received your message — Dhaval Soni",
@@ -2186,8 +2195,11 @@
         } else {
           const subject = encodeURIComponent(`Portfolio Enquiry — ${service} (${name})`);
           const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\nService: ${service}\n\n${notes}`);
-          fb.innerHTML = `Saved to system, <strong>${escHtml(name)}</strong>! (Note: Brevo auto-reply runs live on Vercel; <a href="mailto:${escHtml(DATA.profile.email)}?subject=${subject}&body=${body}" style="text-decoration:underline;font-weight:700;">open email app</a> if testing locally.)`;
-          showToast("Enquiry saved!");
+          console.warn("Email not sent:", emailError);
+          const lead = saved ? `Thanks, <strong>${escHtml(name)}</strong>! Your enquiry has been received.` : `Sorry, <strong>${escHtml(name)}</strong>, your message could not be sent.`;
+          fb.innerHTML = `${lead} You can also <a href="mailto:${escHtml(DATA.profile.email)}?subject=${subject}&body=${body}" style="text-decoration:underline;font-weight:700;">email me directly</a>.`;
+          if (saved) form.reset();
+          showToast(saved ? "Enquiry received!" : "Please email me directly");
         }
         fb.classList.add("show");
       });
