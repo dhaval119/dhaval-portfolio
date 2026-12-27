@@ -3968,3 +3968,8 @@ body.admin-mode .app-root {
 .bean-text h3 { font-size: 20px; line-height: 1.25; letter-spacing: -0.02em; }
 .bean-text p { font-size: 14px; line-height: 1.55; color: #6B6B66; }
 @media (max-width: 600px) { .bean-card { grid-template-columns: 1fr; } }
+
+/* Rounded corners: project and design images */
+.project-cover,
+.graphic-thumb,
+.case-hero-frame { border-radius: 18px; }
